@@ -29,10 +29,13 @@
 - Ticker headlines in separate JSON file, decoupled from articles.
 - README documents copy-paste templates for stories/characters.
 - Sample content: 3 screamsheets + 3 pregens (Vex the netrunner, Deacon Hale the solo, Patch the techie) as format examples to be replaced.
+- GitHub Pages deployment: GitHub Actions workflow (`.github/workflows/deploy.yml`, official Astro action, builds on push to `main`); Pages source must be set to "GitHub Actions" in repo settings.
+- Repo name `Screamsheets` → Astro `base` set to `/Screamsheets`; all internal links (nav, story/character links, back-links, favicon) built via a helper on the base path. Live URL: `https://USERNAME.github.io/Screamsheets/`. User must push existing project to the new empty repo (git init/add/commit/remote/push).
+- Base path must exactly match repo name casing — if repo ends up lowercase (`screamsheets`), the base path needs adjusting.
 
 ## Open questions & assumptions
 
 - Dimmed body text may be too dark for comfortable reading — offered to nudge body brightness up one step; awaiting user feedback.
 - CRT effect intensity (scanlines, glitch) not visually verified; user may want adjustments.
 - Campaign system/settings for pregen stats unknown; sample stat display is placeholder.
-- GitHub Pages deployment config may need finalizing.
+- Deployment workflow untested until first push; repo name casing (and thus base path) unconfirmed.

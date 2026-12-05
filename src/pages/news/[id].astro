@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Signature from '../../components/Signature.astro';
+import { url } from '../../lib/urls';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('news', ({ data }) => !data.draft);
@@ -28,7 +29,7 @@ const fmt = post.data.date
 			<Content />
 		</div>
 		<p class="end-mark"><Signature /> END OF TRANSMISSION</p>
-		<p><a href="/">&lt;&lt; BACK TO LATEST SCREAMSHEETS</a></p>
+		<p><a href={url('/')}>&lt;&lt; BACK TO LATEST SCREAMSHEETS</a></p>
 	</article>
 </SiteLayout>
 

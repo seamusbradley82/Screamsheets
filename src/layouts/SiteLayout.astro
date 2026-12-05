@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Ticker from '../components/Ticker.astro';
 import Signature from '../components/Signature.astro';
+import { url } from '../lib/urls';
 
 const path = Astro.url.pathname.replace(/\/$/, '');
 const isHome = path === '' || path === '/index.html';
@@ -11,15 +12,15 @@ const isChars = path.startsWith('/characters');
 <Layout>
 	<header class="masthead">
 		<div class="masthead-inner">
-			<a href="/" class="site-link">
+			<a href={url('/')} class="site-link">
 				<h1 class="masthead-title glitch" data-text="SCREAMSHEET">SCREAMSHEET</h1>
 			</a>
 			<p class="masthead-sub">
 				UNAUTHORIZED BROADBAND DISSEMINATION &mdash; NODE 0x1F &mdash; SIGNATURE <Signature />
 			</p>
 			<nav class="nav" aria-label="main">
-				<a href="/" class:list={[{ active: isHome }]}>&gt; LATEST_SCREAMSHEETS</a>
-				<a href="/characters/" class:list={[{ active: isChars }]}>&gt; PREGEN_CHARACTERS</a>
+				<a href={url('/')} class:list={[{ active: isHome }]}>&gt; LATEST_SCREAMSHEETS</a>
+				<a href={url('/characters/')} class:list={[{ active: isChars }]}>&gt; PREGEN_CHARACTERS</a>
 			</nav>
 		</div>
 	</header>

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import { url } from '../../lib/urls';
 
 const chars = (await getCollection('characters')).sort((a, b) =>
 	a.data.name.localeCompare(b.data.name),
@@ -18,7 +19,7 @@ const chars = (await getCollection('characters')).sort((a, b) =>
 
 	<div class="grid">
 		{chars.map((c) => (
-			<a class="card panel" href={`/characters/${c.id}/`}>
+			<a class="card panel" href={url(`/characters/${c.id}/`)}>
 				<h3 class="card-name">{c.data.name}</h3>
 				<p class="card-role">{c.data.role}</p>
 				{c.data.tagline && <p class="card-tagline">&ldquo;{c.data.tagline}&rdquo;</p>}

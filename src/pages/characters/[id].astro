@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import { url } from '../../lib/urls';
 
 export async function getStaticPaths() {
 	const chars = await getCollection('characters');
@@ -43,7 +44,7 @@ const { Content } = await render(c);
 		</section>
 
 		{c.data.tags.length > 0 && <p class="tags">{c.data.tags.map((t) => `#${t}`).join('  ')}</p>}
-		<p><a href="/characters/">&lt;&lt; BACK TO DOSSIER INDEX</a></p>
+		<p><a href={url('/characters/')}>&lt;&lt; BACK TO DOSSIER INDEX</a></p>
 	</article>
 </SiteLayout>
 

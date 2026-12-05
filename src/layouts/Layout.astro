@@ -13,7 +13,7 @@ const { title = 'SCREAMSHEET // [@_@] EDITION' } = Astro.props;
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content="Underground screamsheets from a hacker who signs [@_@]. In-universe news for a cyberpunk campaign." />
 		<title>{title}</title>
