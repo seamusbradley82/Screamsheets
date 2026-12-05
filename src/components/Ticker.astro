@@ -1,0 +1,94 @@
+---
+import tickerLines from '../data/ticker.json';
+
+const lines = tickerLines as string[];
+---
+
+<aside class="ticker" aria-label="rolling news ticker">
+	<span class="ticker-label">LIVE//</span>
+	<div class="ticker-window">
+		<div class="ticker-track">
+			{lines.map((line) => <span class="ticker-item">{line}</span>)}
+			{lines.map((line) => <span class="ticker-item" aria-hidden="true">{line}</span>)}
+		</div>
+	</div>
+</aside>
+
+<style>
+	.ticker {
+		display: flex;
+		align-items: stretch;
+		width: 100%;
+		border-top: 1px solid var(--crt-dim);
+		border-bottom: 1px solid var(--crt-dim);
+		background: rgba(3, 12, 5, 0.9);
+		font-size: 0.85rem;
+		overflow: hidden;
+	}
+
+	.ticker-label {
+		flex-shrink: 0;
+		display: flex;
+		align-items: center;
+		padding: 0.45rem 0.75rem;
+		color: var(--crt-red);
+		font-weight: 700;
+		letter-spacing: 0.15em;
+		border-right: 1px solid var(--crt-dim);
+		background: rgba(40, 0, 0, 0.35);
+		animation: labelPulse 2.4s ease-in-out infinite;
+	}
+
+	@keyframes labelPulse {
+		0%, 100% { opacity: 1; }
+		50% { opacity: 0.55; }
+	}
+
+	.ticker-window {
+		flex: 1;
+		overflow: hidden;
+		display: flex;
+		align-items: center;
+	}
+
+	.ticker-track {
+		display: flex;
+		gap: 3rem;
+		white-space: nowrap;
+		will-change: transform;
+		animation: tickerScroll 90s linear infinite;
+		padding-left: 2rem;
+	}
+
+	.ticker:hover .ticker-track {
+		animation-play-state: paused;
+	}
+
+	@keyframes tickerScroll {
+		0% { transform: translateX(0); }
+		100% { transform: translateX(-50%); }
+	}
+
+	.ticker-item {
+		color: var(--crt-amber);
+	}
+
+	.ticker-item::before {
+		content: '///';
+		color: var(--crt-dim);
+		margin-right: 3rem;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.ticker-track {
+			animation: none;
+			flex-wrap: wrap;
+			white-space: normal;
+			padding: 0.5rem;
+			gap: 1rem;
+		}
+		.ticker-item[aria-hidden='true'] {
+			display: none;
+		}
+	}
+</style>

@@ -1,0 +1,112 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Ticker from '../components/Ticker.astro';
+import Signature from '../components/Signature.astro';
+
+const path = Astro.url.pathname.replace(/\/$/, '');
+const isHome = path === '' || path === '/index.html';
+const isChars = path.startsWith('/characters');
+---
+
+<Layout>
+	<header class="masthead">
+		<div class="masthead-inner">
+			<a href="/" class="site-link">
+				<h1 class="masthead-title glitch" data-text="SCREAMSHEET">SCREAMSHEET</h1>
+			</a>
+			<p class="masthead-sub">
+				UNAUTHORIZED BROADBAND DISSEMINATION &mdash; NODE 0x1F &mdash; SIGNATURE <Signature />
+			</p>
+			<nav class="nav" aria-label="main">
+				<a href="/" class:list={[{ active: isHome }]}>&gt; LATEST_SCREAMSHEETS</a>
+				<a href="/characters/" class:list={[{ active: isChars }]}>&gt; PREGEN_CHARACTERS</a>
+			</nav>
+		</div>
+	</header>
+	<Ticker />
+	<main class="content">
+		<slot />
+	</main>
+	<footer class="footer">
+		<p>
+			<Signature /> &mdash; you found this broadcast because you were meant to. Signal ends.
+		</p>
+	</footer>
+</Layout>
+
+<style>
+	.masthead {
+		border-bottom: 2px solid var(--crt-dim);
+		padding: 2rem 1rem 1.25rem;
+		text-align: center;
+	}
+
+	.masthead-inner {
+		max-width: 900px;
+		margin: 0 auto;
+	}
+
+	.site-link {
+		color: inherit;
+	}
+
+	.site-link:hover {
+		color: inherit;
+		text-shadow: none;
+	}
+
+	.masthead-title {
+		margin: 0;
+		font-size: clamp(2rem, 6vw, 3.5rem);
+		letter-spacing: 0.35em;
+		color: var(--crt-bright);
+		text-shadow: 0 0 10px rgba(125, 216, 138, 0.22);
+		font-weight: 700;
+	}
+
+	.masthead-sub {
+		margin: 0.5rem 0 0;
+		font-size: 0.8rem;
+		letter-spacing: 0.1em;
+		color: var(--crt-mid);
+	}
+
+	.nav {
+		margin-top: 1.25rem;
+		display: flex;
+		justify-content: center;
+		gap: 2rem;
+		flex-wrap: wrap;
+	}
+
+	.nav a {
+		font-size: 0.9rem;
+		letter-spacing: 0.12em;
+		color: var(--crt-mid);
+		padding: 0.25rem 0.5rem;
+	}
+
+	.nav a.active {
+		color: var(--crt-bright);
+		text-shadow: 0 0 7px rgba(125, 216, 138, 0.35);
+		border-bottom: 1px solid var(--crt-amber);
+	}
+
+	.content {
+		max-width: 900px;
+		margin: 0 auto;
+		padding: 2rem 1rem;
+	}
+
+	.footer {
+		border-top: 1px solid var(--crt-dim);
+		text-align: center;
+		padding: 1.5rem 1rem 2.5rem;
+		color: var(--crt-mid);
+		font-size: 0.8rem;
+	}
+
+	.footer p {
+		margin: 0;
+	}
+</style>

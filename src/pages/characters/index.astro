@@ -1,0 +1,129 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const chars = (await getCollection('characters')).sort((a, b) =>
+	a.data.name.localeCompare(b.data.name),
+);
+---
+
+<SiteLayout title="PREGEN_CHARACTERS // SCREAMSHEET">
+	<section class="panel">
+		<h2 class="panel-title">Asset Dossier Index</h2>
+		<p class="blurb">
+			Off-record dossiers on operatives sympathetic to the signal. Use them as pre-generated
+			characters, contacts, or corpses-to-be. Edits by <span class="sig-inline">[@_@]</span>.
+		</p>
+	</section>
+
+	<div class="grid">
+		{chars.map((c) => (
+			<a class="card panel" href={`/characters/${c.id}/`}>
+				<h3 class="card-name">{c.data.name}</h3>
+				<p class="card-role">{c.data.role}</p>
+				{c.data.tagline && <p class="card-tagline">&ldquo;{c.data.tagline}&rdquo;</p>}
+				{c.data.stats.length > 0 && (
+					<div class="stat-strip">
+						{c.data.stats.map((s) => (
+							<span class="stat">
+								<span class="stat-label">{s.label}</span>
+								<span class="stat-pips" aria-hidden="true">
+									{'#'.repeat(s.value)}
+									<span class="pips-off">{'#'.repeat(10 - s.value)}</span>
+								</span>
+							</span>
+						))}
+					</div>
+				)}
+				<span class="open-link">OPEN DOSSIER &gt;&gt;</span>
+			</a>
+		))}
+	</div>
+
+	{chars.length === 0 && (
+		<div class="panel"><p>NO DOSSIERS ON FILE. THE NODE IS WATCHING, THOUGH.</p></div>
+	)}
+</SiteLayout>
+
+<style>
+	.blurb {
+		margin: 0;
+		color: var(--crt-text);
+	}
+
+	.sig-inline {
+		color: var(--crt-amber);
+		font-weight: 700;
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+		gap: 1.25rem;
+	}
+
+	.card {
+		display: block;
+		color: inherit;
+		transition: border-color 0.2s ease, box-shadow 0.2s ease;
+	}
+
+	.card:hover {
+		color: inherit;
+		border-color: var(--crt-cyan);
+		box-shadow: 0 0 14px rgba(53, 184, 221, 0.1);
+	}
+
+	.card-name {
+		margin: 0 0 0.25rem;
+		color: var(--crt-bright);
+		font-size: 1.3rem;
+		letter-spacing: 0.1em;
+	}
+
+	.card-role {
+		margin: 0 0 0.5rem;
+		color: var(--crt-cyan);
+		font-size: 0.85rem;
+		letter-spacing: 0.1em;
+	}
+
+	.card-tagline {
+		color: var(--crt-text);
+		font-size: 0.9rem;
+		font-style: italic;
+		margin: 0 0 1rem;
+	}
+
+	.stat-strip {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+		margin-bottom: 1rem;
+	}
+
+	.stat {
+		display: flex;
+		justify-content: space-between;
+		font-size: 0.8rem;
+	}
+
+	.stat-label {
+		color: var(--crt-mid);
+		letter-spacing: 0.1em;
+	}
+
+	.stat-pips {
+		color: var(--crt-amber);
+	}
+
+	.pips-off {
+		color: var(--crt-dim);
+	}
+
+	.open-link {
+		font-size: 0.8rem;
+		letter-spacing: 0.1em;
+		color: var(--crt-cyan);
+	}
+</style>

@@ -1,0 +1,45 @@
+---
+// Renders the [@_@] monogram, occasionally glitching to a wink or raised brow.
+interface Props {
+	class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+const variants = ['[@_@]', '[@_~]', '[0_@]', '[@_o]'];
+// Pick per-render (build-time) so a static site still shows variety across pages.
+const pick = Math.floor(Math.random() * variants.length);
+const glyph = variants[pick] ?? variants[0];
+---
+
+<span class={`sig ${className}`} data-glyph={glyph} aria-label="signature of @_Sync">{glyph}</span>
+
+<style>
+	.sig {
+		display: inline-block;
+		color: var(--crt-amber);
+		font-weight: 700;
+		white-space: pre;
+		text-shadow: 0 0 3px rgba(216, 182, 46, 0.3);
+	}
+</style>
+
+<script>
+	const variants = ['[@_@]', '[@_~]', '[0_@]', '[@_o]'];
+	const all = document.querySelectorAll<HTMLElement>('.sig');
+	all.forEach((el) => {
+		const base = el.dataset.glyph ?? variants[0];
+		setInterval(
+			() => {
+				// ~8% chance per tick to glitch to a different face for 120ms.
+				if (Math.random() < 0.08) {
+					const next = variants[Math.floor(Math.random() * variants.length)] ?? base;
+					el.textContent = next;
+					setTimeout(() => {
+						el.textContent = base;
+					}, 120);
+				}
+			},
+			1400 + Math.random() * 1800,
+		);
+	});
+</script>

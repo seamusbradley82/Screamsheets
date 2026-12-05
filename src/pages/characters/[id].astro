@@ -1,0 +1,142 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export async function getStaticPaths() {
+	const chars = await getCollection('characters');
+	return chars.map((c) => ({ params: { id: c.id }, props: { c } }));
+}
+
+const { c } = Astro.props;
+const { Content } = await render(c);
+---
+
+<SiteLayout title={`${c.data.name} // DOSSIER`}>
+	<article class="dossier">
+		<p class="file-no">DOSSIER // FILE {c.id.toUpperCase()} // CLEARANCE: PUBLIC-ISH</p>
+		<h1 class="name glitch" data-text={c.data.name}>{c.data.name}</h1>
+		<p class="role">{c.data.role}</p>
+		{c.data.tagline && <p class="tagline">&ldquo;{c.data.tagline}&rdquo;</p>}
+
+		{c.data.stats.length > 0 && (
+			<section class="panel">
+				<h2 class="panel-title">Stat Grid</h2>
+				<div class="stats">
+					{c.data.stats.map((s) => (
+						<div class="stat">
+							<span class="stat-label">{s.label}</span>
+							<span class="stat-pips" aria-hidden="true">
+								{'#'.repeat(s.value)}<span class="pips-off">{'#'.repeat(10 - s.value)}</span>
+							</span>
+							<span class="stat-val">{s.value}/10</span>
+						</div>
+					))}
+				</div>
+			</section>
+		)}
+
+		<section class="panel">
+			<h2 class="panel-title">Full Dossier</h2>
+			<div class="prose">
+				<Content />
+			</div>
+		</section>
+
+		{c.data.tags.length > 0 && <p class="tags">{c.data.tags.map((t) => `#${t}`).join('  ')}</p>}
+		<p><a href="/characters/">&lt;&lt; BACK TO DOSSIER INDEX</a></p>
+	</article>
+</SiteLayout>
+
+<style>
+	.file-no {
+		font-size: 0.75rem;
+		letter-spacing: 0.15em;
+		color: var(--crt-amber);
+		margin: 0 0 0.5rem;
+	}
+
+	.name {
+		margin: 0;
+		font-size: clamp(1.8rem, 5vw, 2.8rem);
+		letter-spacing: 0.2em;
+		color: var(--crt-bright);
+		text-shadow: 0 0 10px rgba(125, 216, 138, 0.22);
+	}
+
+	.role {
+		color: var(--crt-cyan);
+		letter-spacing: 0.12em;
+		margin: 0.25rem 0 0;
+	}
+
+	.tagline {
+		color: var(--crt-text);
+		font-style: italic;
+		margin: 0.5rem 0 2rem;
+	}
+
+	.stats {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+	}
+
+	.stat {
+		display: grid;
+		grid-template-columns: 5rem 1fr auto;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	.stat-label {
+		color: var(--crt-mid);
+		letter-spacing: 0.12em;
+	}
+
+	.stat-pips {
+		color: var(--crt-amber);
+		letter-spacing: 0.2em;
+	}
+
+	.pips-off {
+		color: var(--crt-dim);
+	}
+
+	.stat-val {
+		color: var(--crt-bright);
+		font-size: 0.8rem;
+	}
+
+	.prose :global(h2) {
+		color: var(--crt-cyan);
+		font-size: 1rem;
+		letter-spacing: 0.1em;
+		margin: 1.5rem 0 0.5rem;
+	}
+
+	.prose :global(h2:first-child) {
+		margin-top: 0;
+	}
+
+	.prose :global(ul) {
+		padding-left: 1.25rem;
+	}
+
+	.prose :global(li) {
+		margin-bottom: 0.35rem;
+	}
+
+	.prose :global(strong) {
+		color: var(--crt-bright);
+	}
+
+	.prose :global(em) {
+		color: var(--crt-amber);
+	}
+
+	.tags {
+		color: var(--crt-magenta);
+		font-size: 0.85rem;
+		white-space: pre-wrap;
+	}
+</style>

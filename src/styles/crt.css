@@ -1,0 +1,194 @@
+// Global CRT phosphor-terminal styles. Every page imports this via Layout.astro.
+:root {
+	--crt-bg: #030805;
+	--crt-bg-2: #061008;
+	--crt-dim: #173d1e;
+	--crt-mid: #2a6b34;
+	--crt-text: #4fbf60;
+	--crt-bright: #7dd88a;
+	--crt-white: #a8e6b0;
+	--crt-red: #e03030;
+	--crt-amber: #d8b62e;
+	--crt-cyan: #35b8dd;
+	--crt-magenta: #d949ae;
+	--font-crt: 'IBM Plex Mono', 'Courier New', monospace;
+	--scan-gap: 3px;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	background: var(--crt-bg);
+}
+
+body {
+	font-family: var(--font-crt);
+	color: var(--crt-text);
+	line-height: 1.5;
+	min-height: 100vh;
+	background:
+		radial-gradient(ellipse at center, rgba(4, 16, 7, 0.92) 0%, rgba(1, 4, 2, 1) 75%),
+		var(--crt-bg);
+	overflow-x: hidden;
+}
+
+::selection {
+	background: var(--crt-mid);
+	color: var(--crt-bg);
+}
+
+a {
+	color: #2fa8cc;
+	text-decoration: none;
+	transition: color 0.15s ease, text-shadow 0.15s ease;
+}
+a:hover {
+	color: var(--crt-bright);
+	text-shadow: 0 0 5px rgba(47, 168, 204, 0.4);
+}
+
+/* ---- CRT overlay layers (scanlines / vignette / flicker) ---- */
+.crt-overlay {
+	pointer-events: none;
+	position: fixed;
+	inset: 0;
+	z-index: 9999;
+}
+
+.crt-overlay::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: repeating-linear-gradient(
+		to bottom,
+		rgba(0, 0, 0, 0) 0px,
+		rgba(0, 0, 0, 0) 2px,
+		rgba(0, 0, 0, 0.22) 2px,
+		rgba(0, 0, 0, 0.22) 3px,
+		rgba(0, 0, 0, 0) 3px,
+		rgba(0, 0, 0, 0) 100%
+	);
+	background-size: 100% var(--scan-gap);
+	mix-blend-mode: multiply;
+}
+
+.crt-overlay::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+.crt-flicker {
+	pointer-events: none;
+	position: fixed;
+	inset: 0;
+	z-index: 9998;
+	background: rgba(100, 230, 120, 0.012);
+	animation: crtFlicker 4.2s infinite steps(1);
+}
+
+@keyframes crtFlicker {
+	0% { opacity: 0.5; }
+	6% { opacity: 0.2; }
+	12% { opacity: 0.6; }
+	30% { opacity: 0.3; }
+	54% { opacity: 0.55; }
+	78% { opacity: 0.25; }
+	100% { opacity: 0.5; }
+}
+
+/* ---- Glitch text ---- */
+.glitch {
+	position: relative;
+	display: inline-block;
+}
+
+.glitch::before,
+.glitch::after {
+	content: attr(data-text);
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	overflow: hidden;
+	opacity: 0;
+}
+
+.glitch::before {
+	color: var(--crt-red);
+	z-index: -1;
+	animation: glitchShiftA 3.1s infinite;
+}
+
+.glitch::after {
+	color: var(--crt-cyan);
+	z-index: -2;
+	animation: glitchShiftB 2.7s infinite;
+}
+
+@keyframes glitchShiftA {
+	0%, 88%, 100% { opacity: 0; transform: translate(0); clip-path: inset(0 0 0 0); }
+	89% { opacity: 0.9; transform: translate(-3px, 1px); clip-path: inset(10% 0 55% 0); }
+	91% { opacity: 0.9; transform: translate(3px, -1px); clip-path: inset(60% 0 10% 0); }
+	93% { opacity: 0.9; transform: translate(-2px, 0); clip-path: inset(30% 0 40% 0); }
+	95% { opacity: 0; transform: translate(0); }
+}
+
+@keyframes glitchShiftB {
+	0%, 80%, 100% { opacity: 0; transform: translate(0); clip-path: inset(0 0 0 0); }
+	82% { opacity: 0.8; transform: translate(3px, 0); clip-path: inset(45% 0 25% 0); }
+	85% { opacity: 0.8; transform: translate(-3px, 1px); clip-path: inset(10% 0 70% 0); }
+	87% { opacity: 0; transform: translate(0); }
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001s !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.001s !important;
+	}
+}
+
+/* ---- Terminal panel ---- */
+.panel {
+	border: 1px solid var(--crt-dim);
+	background: rgba(3, 12, 6, 0.6);
+	box-shadow: inset 0 0 30px rgba(18, 80, 30, 0.06), 0 0 12px rgba(0, 0, 0, 0.6);
+	padding: 1.25rem;
+	margin-bottom: 1.5rem;
+}
+
+.panel-title {
+	color: var(--crt-amber);
+	font-size: 0.75rem;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	border-bottom: 1px solid var(--crt-dim);
+	padding-bottom: 0.4rem;
+	margin: 0 0 1rem 0;
+}
+
+/* ---- Utility ---- */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
